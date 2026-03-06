@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教育版教學白板</title>
+
+<style>
+body{
+ font-family: "Microsoft JhengHei", Arial;
+ margin:0;
+ background:#f0f3f7;
+}
+
+.toolbar{
+ background:#2c3e50;
+ color:white;
+ padding:10px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ align-items:center;
+}
+
+button{
+ padding:6px 12px;
+ border:none;
+ border-radius:6px;
+ cursor:pointer;
+}
+
+select{
+ padding:6px;
+}
+
+canvas{
+ background:white;
+ border:1px solid #ccc;
+ display:block;
+ margin:auto;
+}
+
+.pages{
+ padding:8px;
+ background:#e4e9ef;
+}
+
+#qr{
+ position:fixed;
+ right:10px;
+ bottom:10px;
+ background:white;
+ padding:10px;
+ border-radius:8px;
+ box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+
+<b>教育版教學白板</b>
+
+<button onclick="addPage()">新增頁</button>
+<button onclick="clearBoard()">清除</button>
+<button onclick="downloadPage()">下載頁面</button>
+<button onclick="exportAll()">匯出全部</button>
+
+<select id="group">
+<option>第1組</option>
+<option>第2組</option>
+<option>第3組</option>
+<option>第4組</option>
+<option>第5組</option>
+<option>第6組</option>
+</select>
+
+</div>
+
+<div class="pages" id="pages"></div>
+
+<canvas id="board" width="1400" height="800"></canvas>
+
+<div id="qr">
+<b>QR Code</b><br>
+<img id="qrimg" width="120">
+</div>
+
+<script src="whiteboard.js"></script>
+
+</body>
+</html>
